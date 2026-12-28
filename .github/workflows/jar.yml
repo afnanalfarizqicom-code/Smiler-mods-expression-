@@ -1,5 +1,7 @@
 name: Make jar
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -9,8 +11,22 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.8' }
-      - run: unzip -o smilerBetterExpression-source.zip && gradle build --no-daemon
-      - uses: actions/upload-artifact@v4
+      - run: |
+          set -o pipefail
+          mkdir -p /tmp/out
+          unzip -o smilerBetterExpression-source.zip -x '.github/*' -d /tmp/mod
+          cd /tmp/mod
+          gradle build --no-daemon 2>&1 | tee /tmp/out/build-log.txt
+          cp build/libs/smilerBetterExpression.jar /tmp/out/
+      - if: always()
+        uses: actions/upload-artifact@v4
         with:
           name: smilerBetterExpression
-          path: build/libs/smilerBetterExpression.jar
+          path: /tmp/out/smilerBetterExpression.jar
+      - if: always()
+        run: |
+          rm -rf build-output && cp -r /tmp/out build-output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f build-output
+          git commit -m "Build output for ${GITHUB_SHA::7}" && git push

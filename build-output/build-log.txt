@@ -2,7 +2,7 @@ To honour the JVM settings for this build a single-use Daemon process will be fo
 Daemon will be stopped at the end of the build 
 
 > Task :compileJava
-/tmp/mod/src/main/java/com/smiler/expression/BetterExpression.java:35: warning: [removal] get() in ModLoadingContext has been deprecated and marked for removal
+/tmp/mod/src/main/java/com/smiler/expression/BetterExpression.java:37: warning: [removal] get() in ModLoadingContext has been deprecated and marked for removal
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, Config.SPEC);
                          ^
 /tmp/mod/src/main/java/com/smiler/expression/ClientSetup.java:10: warning: [removal] get() in ModLoadingContext has been deprecated and marked for removal
@@ -26,7 +26,7 @@ Daemon will be stopped at the end of the build
 > Task :test NO-SOURCE
 > Task :check UP-TO-DATE
 > Task :build
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798459243972.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798459704499.json
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
 
